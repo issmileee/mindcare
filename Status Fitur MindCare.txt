@@ -1,0 +1,139 @@
+Status Fitur MindCare
+
+Dokter
+
+Dashboard
+
+Partial KPI dasar tampil.
+Belum calendar heatmap.
+Belum upcoming appointments timeline yang nyata.
+Belum recent patients strip.
+Belum lab pending review yang nyata.
+Consultation
+
+Done chat AI streaming.
+Done transkripsi audio.
+Done save draft consultation.
+Done complete consultation.
+Done consultation tersambung ke pasien.
+Done history consultation per pasien.
+Belum print summary.
+Belum AI Assistant tab yang benar-benar memakai data consultation.
+Belum queue pasien terhubung ke appointment live.
+Belum auto-generate prescription/lab follow-up.
+Appointments
+
+Done CRUD appointment dasar.
+Belum tampilan calendar day/week/month.
+Belum validasi bentrok jadwal.
+Belum drag-and-drop reschedule.
+Belum modal booking/edit yang lebih matang.
+Patients
+
+Done CRUD pasien dasar.
+Done halaman membaca data backend.
+Belum detail panel pasien.
+Belum tab history / prescriptions / lab results per pasien.
+Belum filter dan sorting yang lengkap.
+Medical Records
+
+Done medical record otomatis terbentuk saat consultation completed.
+Done halaman medical records membaca data backend.
+Belum detail medical record.
+Belum filter by type/date.
+Belum export PDF.
+Prescriptions
+
+Belum backend prescriptions.
+Belum CRUD resep.
+Belum autocomplete obat.
+Belum drug interaction checker nyata.
+Belum printable prescription workflow.
+Lab Results
+
+Belum backend lab results.
+Belum CRUD hasil lab.
+Belum upload hasil lab.
+Belum abnormal flag + trend chart.
+Messages
+
+Belum messaging center klinik.
+Catatan yang ada sekarang baru chat AI consultation, bukan inbox pasien/staf.
+Settings
+
+Belum simpan pengaturan nyata.
+Admin Klinik
+
+Dashboard
+
+Done sebagian stats backend nyata.
+Belum chart operasional nyata.
+Belum recent activity feed nyata.
+Belum revenue/open beds data nyata.
+Doctors Management
+
+Done CRUD dokter dasar.
+Done halaman membaca data backend.
+Belum profile detail dokter.
+Belum invite doctor flow.
+Belum edit schedule/capacity/bio.
+Patient Registry
+
+Done CRUD pasien dasar.
+Done halaman membaca data backend.
+Belum bulk actions.
+Belum merge duplicate workflow.
+Belum import CSV / export Excel.
+Schedule & Appointments
+
+Done CRUD appointment dasar.
+Done halaman membaca data backend.
+Belum multi-doctor schedule grid.
+Belum drag-and-drop reassignment.
+Belum print daily schedule.
+Belum conflict validation.
+Billing & Invoices
+
+Belum backend billing.
+Belum CRUD invoice.
+Belum payment modal.
+Belum revenue summary nyata.
+Inventory
+
+Belum backend inventory.
+Belum stock tracking.
+Belum low-stock alert nyata.
+Belum expiry tracking.
+Belum reorder workflow.
+Reports & Analytics
+
+Belum backend reporting.
+Belum chart nyata.
+Belum export PDF/CSV.
+Announcements
+
+Belum backend announcements.
+Belum create/publish/schedule announcement.
+Settings
+
+Belum pengaturan nyata.
+Shared / Global
+
+Login & Role
+
+Done login backend SQLite.
+Done seed akun dokter dan admin.
+Done role-based sidebar dan halaman.
+Belum JWT/session auth production-grade.
+Belum proteksi role penuh di endpoint backend.
+Knowledge Base
+
+Done upload/list/delete dokumen.
+Done terhubung ke backend.
+Belum curation tools lanjutan.
+Topbar Search
+
+Belum pencarian backend nyata.
+Notifications
+
+Belum notification center.

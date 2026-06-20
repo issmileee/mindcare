@@ -1,0 +1,355 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              CLINIC MANAGEMENT APP — UI/UX DESIGN PROMPT                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ DESIGN IDENTITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Design aesthetic: "Clinical Luxe" — the intersection of medical precision and
+high-end SaaS. Think: deep navy-slate backgrounds (#0D1B2A), clean arctic white
+panels, and a vibrant teal-cyan accent (#00C9B8) for all interactive elements.
+Secondary accent: warm amber (#F4A261) for alerts/urgency cues. Typography:
+display headings in "Sora" (geometric, clean authority); body/UI in "DM Sans"
+(readable, modern humanist).
+
+Mood: calm authority. Every screen should feel like a premium digital health
+tool — not sterile, but precise.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ GLOBAL LAYOUT SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Root shell: full-viewport dark canvas. No page scrolling — the entire app lives
+within the viewport. Panels scroll internally. Thin 1px dividers using
+rgba(255,255,255,0.07). Backdrop-blur glass cards for modal surfaces.
+
+Top-level structure:
+  [TOPBAR: 56px fixed] — logo left, global search center, notifications +
+  avatar dropdown right. Slim teal bottom-border on active nav items.
+
+  [BODY: flex row, fills remaining height]
+    ├── [SIDEBAR: 240px collapsible to 64px icon rail]
+    └── [MAIN CONTENT AREA: flex-grow, role-dependent]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SIDEBAR — SHARED (Doctor + Admin)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background: #0D1B2A with a very subtle vertical noise-grain texture overlay.
+Hover state: teal left-border (3px) + bg tint rgba(0,201,184,0.08), 200ms ease.
+Active state: filled teal pill bg, white icon+label.
+
+Doctor sidebar nav items:
+  🏠  Dashboard
+  🩺  Consultation          ← Primary feature (distinct teal badge "LIVE")
+  📅  Appointments
+  👥  Patients
+  📋  Medical Records
+  💊  Prescriptions
+  🧪  Lab Results
+  💬  Messages
+  ────────────────
+  ⚙️  Settings
+  🚪  Logout
+
+Admin sidebar nav items:
+  🏠  Dashboard
+  👨‍⚕️  Doctors Management
+  👥  Patient Registry
+  📅  Schedule & Appointments
+  💰  Billing & Invoices
+  📦  Inventory (Medicine & Supplies)
+  🧾  Reports & Analytics
+  🔔  Announcements
+  ────────────────
+  ⚙️  Settings
+  🚪  Logout
+
+Collapsible toggle: chevron icon at sidebar bottom. Smooth 280ms cubic-bezier
+width transition. In collapsed mode, show only icons with tooltip on hover.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ DOCTOR ROLE — CONSULTATION PAGE (3-COLUMN LAYOUT)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This is the hero screen of the entire application. Make it exceptional.
+
+Layout: CSS Grid — 3 columns
+  [Col 1: 280px] Patient Queue / Session Menu
+  [Col 2: flex-grow] Recording & Vitals Panel (CENTER STAGE)
+  [Col 3: 360px] AI-Assisted Chat & Notes
+
+──────────────────────────────────────
+ COL 1 — PATIENT QUEUE / SESSION MENU
+──────────────────────────────────────
+Header: "Today's Queue" with live count badge (e.g. "8 waiting").
+Search bar to filter by name.
+
+Each patient card:
+  - Avatar (initials circle, color-coded by urgency)
+  - Name + age + chief complaint tag
+  - Estimated wait time
+  - Status pill: [Waiting] [In Progress] [Done]
+  - Hover → teal left glow + subtle card lift (translateY -2px)
+  - Active selected card → full teal left-border + slightly brighter bg
+
+Bottom of column: "Walk-in Patient +" button in teal outline style.
+
+──────────────────────────────────────
+ COL 2 — RECORDING PANEL (STAR OF THE SHOW)
+──────────────────────────────────────
+
+This column must have the most visually distinctive treatment in the app.
+
+INACTIVE STATE (before recording):
+  Center of panel: a large circular button (120px diameter).
+  Button background: deep navy with teal ring border (2px, dashed, rotating
+  slowly at 4s animation).
+  Icon: microphone SVG, steel-grey.
+  Label below: "Tap to begin consultation recording"
+  Surrounding the button: very faint concentric rings (SVG), static.
+
+ACTIVE/RECORDING STATE (the "unique animation"):
+  ┌─ ANIMATION SPECIFICATION ──────────────────────────────────────────────┐
+  │  1. Circular mic button transforms: bg becomes deep teal, mic icon      │
+  │     turns white, border becomes solid and glows (box-shadow: 0 0 0     │
+  │     12px #00C9B8, pulsing 1.5s infinite ease-in-out).                  │
+  │                                                                          │
+  │  2. THREE concentric rings radiate outward from the button:             │
+  │     - Ring 1: scale 1→1.8, opacity 1→0, duration 1.8s, delay 0s       │
+  │     - Ring 2: scale 1→2.2, opacity 1→0, duration 1.8s, delay 0.4s     │
+  │     - Ring 3: scale 1→2.8, opacity 1→0, duration 1.8s, delay 0.8s     │
+  │     All rings: teal color, repeat infinite. (CSS keyframes: "sonar")   │
+  │                                                                          │
+  │  3. Below button: live waveform visualizer. Canvas element, 280px wide,│
+  │     48px tall. Draws real audio waveform (Web Audio API) OR simulated  │
+  │     bars (32 bars, heights animated with sin waves + random jitter).   │
+  │     Bar color: teal gradient, active bars slightly brighter.           │
+  │                                                                          │
+  │  4. Live transcription text appears below waveform in a scrolling box: │
+  │     text streams in word-by-word with a soft fade-in per word.         │
+  │     Label: "Live Transcription" with a red blinking "● REC" indicator. │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+VITALS INPUT SECTION (always visible below):
+  4-grid of vital sign input cards:
+  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+  │ ♥ HR     │ │ 🩸 BP    │ │ 🌡 Temp  │ │ 💨 SpO2  │
+  │ 78 bpm   │ │ 120/80   │ │ 36.8°C   │ │ 98%      │
+  └──────────┘ └──────────┘ └──────────┘ └──────────┘
+  Each card: dark glass bg, value large (32px Sora font), unit small teal.
+  Click → inline editable with number input + subtle confirm checkmark.
+  Out-of-range values → amber card tint + warning icon.
+
+DIAGNOSIS & NOTES SECTION:
+  - "Primary Diagnosis" — searchable ICD-10 autocomplete input
+  - "Secondary Diagnosis" — same, optional
+  - "Doctor's Notes" — auto-resizing textarea, monospace-light font
+  - "Prescription" quick-add button → opens side drawer
+
+FOOTER ACTIONS:
+  [Save Draft]  [Print Summary]  [✓ Complete Consultation]
+  Complete button: full-width teal, large, with subtle right-arrow icon.
+
+──────────────────────────────────────
+ COL 3 — CHAT & AI NOTES PANEL
+──────────────────────────────────────
+
+Top tab bar: [Chat with Patient] [AI Assistant] [Consultation History]
+
+CHAT TAB:
+  Standard chat UI with patient. Messages in bubbles.
+  Doctor: right-aligned, teal bg bubbles.
+  Patient: left-aligned, dark glass bg bubbles.
+  Bottom: text input + emoji + file attach + send button.
+  Above chat: patient status pill ("Patient is online" green dot).
+
+AI ASSISTANT TAB:
+  Header: "MedAssist AI" with sparkle icon.
+  AI summarizes the running transcription in real-time.
+  Suggested diagnoses based on symptoms mentioned.
+  Drug interaction checker — input field + results below.
+  Format: clean card-per-suggestion, each with confidence % badge.
+
+HISTORY TAB:
+  Previous consultations list for the same patient.
+  Compact cards: date, diagnosis, doctor, status pill.
+  Click → expands to full record in a modal.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ DOCTOR ROLE — OTHER PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DASHBOARD:
+  Greeting header: "Good morning, Dr. [Name]" — Sora 28px.
+  4 KPI cards top row: Today's Patients | Pending Labs | New Messages | Hours
+  Calendar heatmap (mini, current month) showing consultation load.
+  "Upcoming Appointments" timeline — vertical, card-per-slot, next 6 items.
+  "Recent Patients" horizontal scroll strip with avatars + last visit date.
+  "Lab Results Pending Review" alert cards in amber tint.
+
+APPOINTMENTS PAGE:
+  View switcher: [Day] [Week] [Month] — calendar grid style.
+  Time slots: teal = booked, dashed = available, amber = urgent/follow-up.
+  Click slot → modal to book/edit/cancel.
+  Drag-and-drop rescheduling with smooth animation.
+
+PATIENTS PAGE:
+  Searchable, filterable table (name, age, gender, last visit, doctor).
+  Row hover: teal left-border + bg tint.
+  Click row → patient detail side-panel slides in from right (400px).
+  Patient detail: photo, full demographics, tags (chronic conditions), tabs
+  for [Medical History] [Appointments] [Prescriptions] [Lab Results].
+  "New Patient" FAB button (teal, bottom-right, floating action).
+
+MEDICAL RECORDS PAGE:
+  Timeline view per patient. Entries as cards with date stamp.
+  Filter by: date range, type (diagnosis/prescription/lab/note).
+  Export to PDF button per record.
+
+PRESCRIPTIONS PAGE:
+  Drug search with autocomplete (generic + brand names).
+  Dosage, frequency, duration inputs.
+  Interaction warnings in amber inline alert.
+  Prescription history table: printable, e-sign supported.
+
+LAB RESULTS PAGE:
+  Table with test name, requested date, result date, value, ref range, flag.
+  Abnormal values highlighted in amber/red.
+  Graph trends for repeat tests (e.g. HbA1c over time) — recharts line chart.
+  Upload lab document as PDF/image.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ADMIN ROLE — ALL PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DASHBOARD (Admin):
+  Higher density than doctor dashboard. More data, fewer emotions.
+  Top row: Total Patients Today | Active Doctors | Revenue (Today) | Open Beds
+  Row 2: Bar chart — weekly patient volume. Line chart — monthly revenue trend.
+  Row 3: Doctor schedule grid (all doctors, today's schedule blocks).
+  Row 4: Recent activity feed (right) + unresolved issues list (left).
+
+DOCTORS MANAGEMENT:
+  Card grid + table toggle. Each doctor card: photo, name, specialty, status
+  (active/on-leave), today's patient count.
+  "Invite Doctor" button → email invite modal.
+  Click doctor → full profile with edit access (schedule, specialties, bio).
+
+PATIENT REGISTRY:
+  Advanced data table: sortable, filterable columns, bulk select.
+  Inline edit mode for demographic fields.
+  Merge duplicate patients workflow.
+  Import CSV + Export to Excel buttons.
+
+SCHEDULE & APPOINTMENTS:
+  Admin view of all doctors' schedules simultaneously.
+  Color-coded by doctor. Drag-and-drop across doctors to reassign.
+  Print daily schedule button.
+
+BILLING & INVOICES:
+  Invoice list with status: [Draft] [Sent] [Paid] [Overdue].
+  Overdue items: amber row tint + bell icon.
+  Invoice detail: services, fees, insurance deduction, patient balance.
+  Payment modal: mark as paid, payment method, receipt generation.
+  Revenue summary chart at top.
+
+INVENTORY:
+  Category tabs: Medicines | Consumables | Equipment.
+  Stock level bars (color: green > 50%, amber 20–50%, red < 20%).
+  Low-stock alert banner at top of page.
+  Reorder form: quantity input → generates purchase order.
+  Expiry date tracking with calendar color-coded alerts.
+
+REPORTS & ANALYTICS:
+  Date range picker at top (presets: Today, This Week, Month, Quarter, Year).
+  Sections: Patient Volume, Revenue, Doctor Performance, Top Diagnoses,
+  Prescription Frequency.
+  All charts: recharts (bar, line, pie, composed). Export as PDF/CSV.
+  Printable summary report button.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SHARED UI COMPONENTS & MICRO-INTERACTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTIFICATIONS CENTER (bell icon, topbar):
+  Slide-down panel, 320px wide. Grouped by: Urgent | Today | Earlier.
+  Each item: icon (colored by type) + message + timestamp + dismiss.
+  Teal dot badge on bell when unread.
+  "Mark all as read" link at top.
+
+GLOBAL SEARCH (topbar center):
+  Cmd+K shortcut to focus. Instant-search across patients, appointments, docs.
+  Results grouped: Patients / Appointments / Records.
+  Arrow-key navigable, Enter to go.
+
+MODALS:
+  Centered overlay. Backdrop: rgba(0,0,0,0.6) with blur(4px).
+  Card: #1A2B3C bg, rounded-xl, 480px max-width.
+  Entry animation: scale 0.95→1.0 + opacity 0→1, 180ms ease-out.
+  Always has close (×) top-right.
+
+TOASTS:
+  Bottom-right stack. Types: success (teal), error (red), warning (amber),
+  info (blue). Auto-dismiss 4s with progress bar. Slide-in from right.
+
+LOADING STATES:
+  Skeleton loaders (dark shimmer) for all data tables and card grids.
+  Inline spinner (teal) for button actions.
+  Full-page loader: centered teal pulse ring + clinic logo.
+
+EMPTY STATES:
+  Illustrated (simple line SVG, monochrome teal-tinted).
+  Message: clear, non-generic (e.g. "No patients in queue yet — add a walk-in
+  or wait for check-ins").
+  CTA button where applicable.
+
+FORMS:
+  All inputs: dark bg (#1A2B3C), border rgba(255,255,255,0.12), focus →
+  teal border + faint teal glow (0 0 0 3px rgba(0,201,184,0.2)).
+  Error state: red border + red text below.
+  Labels above, 12px DM Sans, uppercase tracking, muted color.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ DESIGN TOKENS SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  --bg-deep:        #0D1B2A    (root canvas)
+  --bg-panel:       #152133    (sidebar, cards)
+  --bg-surface:     #1A2B3C    (inputs, inner cards)
+  --bg-elevated:    #203548    (hover states, modals)
+  --accent-teal:    #00C9B8    (primary interactive, CTA)
+  --accent-amber:   #F4A261    (warnings, urgency)
+  --accent-red:     #E05C5C    (errors, critical)
+  --accent-green:   #4CAF7D    (success, online status)
+  --text-primary:   #EDF2F7    (headings, important)
+  --text-secondary: #8A9BB0    (labels, metadata)
+  --text-muted:     #4A6080    (placeholders, disabled)
+  --border-subtle:  rgba(255,255,255,0.07)
+  --border-focus:   #00C9B8
+
+  Font Display:  "Sora" (weights: 400, 600, 700)
+  Font Body/UI:  "DM Sans" (weights: 400, 500)
+  Font Mono:     "JetBrains Mono" (transcription, code, lab values)
+  Base size: 14px body. Line height: 1.6.
+
+  Border radius: --radius-sm: 6px | --radius-md: 12px | --radius-lg: 20px
+  Shadow card: 0 4px 24px rgba(0,0,0,0.3)
+  Transition default: all 200ms cubic-bezier(0.4, 0, 0.2, 1)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ACCESSIBILITY & RESPONSIVENESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- WCAG AA minimum contrast on all text/bg combinations.
+- All interactive elements keyboard-navigable with visible focus ring (teal
+  2px outline, 2px offset).
+- ARIA labels on icon-only buttons.
+- Screen reader-friendly: semantic HTML, live regions for real-time transcript.
+- Minimum touch target: 44×44px on all clickable elements.
+- Responsive breakpoints:
+    ≥ 1440px: Full 3-col consultation layout
+    1024–1440px: Col 1 collapses to icon rail; main+chat side-by-side
+    < 1024px: Single column, tabs to switch between panels
+    Mobile: Sidebar becomes bottom nav; consultation in stacked view

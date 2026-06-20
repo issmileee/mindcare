@@ -1,0 +1,308 @@
+Berikut daftar fitur yang **belum berfungsi penuh** saat ini, disusun per role dan per halaman, berdasarkan implementasi frontend/backend yang sekarang.
+
+**Dokter**
+`Dashboard`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- KPI masih campuran data nyata dan placeholder.
+- Calendar heatmap belum ada.
+- Upcoming appointments timeline belum interaktif.
+- Recent patients strip belum ada komponen khusus.
+- Lab pending review masih placeholder.
+
+`Consultation`  
+File: [ChatPage.jsx](/d:/mindcare/frontend/src/pages/ChatPage.jsx)  
+- Queue pasien masih dummy, belum ambil dari backend.
+- Vitals belum tersimpan ke database.
+- Diagnosis dan doctor notes belum tersimpan ke backend.
+- Tombol `Save Draft`, `Print Summary`, `Complete Consultation` belum punya aksi backend.
+- Tab `AI Assistant` dan `History` masih placeholder.
+- Belum ada relasi penuh konsultasi ke patient record / medical record / prescription.
+
+`Appointments`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx), [clinic.py](/d:/mindcare/backend/app/api/clinic.py)  
+- CRUD dasar sudah jalan.
+- Belum ada tampilan calendar day/week/month.
+- Belum ada drag-and-drop reschedule.
+- Belum ada validasi bentrok jadwal.
+- Belum ada modal booking/edit/cancel yang proper.
+
+`Patients`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx), [clinic.py](/d:/mindcare/backend/app/api/clinic.py)  
+- CRUD dasar sudah jalan.
+- Belum ada detail side panel pasien.
+- Belum ada tab `Medical History`, `Appointments`, `Prescriptions`, `Lab Results`.
+- Belum ada filter/sort table yang lengkap.
+- Belum ada pencarian backend-side.
+
+`Medical Records`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend khusus.
+- Belum ada timeline record nyata.
+- Belum ada filter by date/type.
+- Belum ada export PDF record.
+
+`Prescriptions`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend khusus prescriptions.
+- Belum ada CRUD resep.
+- Belum ada autocomplete obat.
+- Belum ada interaction checker nyata.
+- Belum ada printable/e-sign workflow.
+
+`Lab Results`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend khusus lab results.
+- Belum ada upload hasil lab.
+- Belum ada tabel hasil lab nyata.
+- Belum ada grafik tren repeat test.
+
+`Messages`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend messages center untuk dokter/pasien.
+- Belum ada inbox, thread, status unread, urgent queue.
+- Yang ada sekarang baru chat konsultasi AI, bukan messaging center klinik.
+
+`Settings`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Masih placeholder.
+- Belum ada simpan preferensi user/workspace.
+
+**Admin Klinik**
+`Dashboard`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx), [admin.py](/d:/mindcare/backend/app/api/admin.py)  
+- Sebagian count sudah nyata.
+- Revenue, open beds, charts, activity feed masih placeholder.
+- Belum ada bar chart / line chart operasional.
+
+`Doctors Management`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx), [clinic.py](/d:/mindcare/backend/app/api/clinic.py)  
+- CRUD dasar dokter sudah jalan.
+- Belum ada card grid/table toggle.
+- Belum ada profile detail dokter.
+- Belum ada invite doctor flow.
+- Belum ada edit schedule/specialty/bio yang kaya.
+
+`Patient Registry`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx), [clinic.py](/d:/mindcare/backend/app/api/clinic.py)  
+- CRUD dasar pasien sudah jalan.
+- Belum ada bulk select.
+- Belum ada inline edit table.
+- Belum ada merge duplicate workflow.
+- Belum ada import CSV / export Excel.
+
+`Schedule & Appointments`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx), [clinic.py](/d:/mindcare/backend/app/api/clinic.py)  
+- CRUD dasar appointment sudah jalan.
+- Belum ada schedule grid lintas dokter.
+- Belum ada drag-and-drop reassignment.
+- Belum ada print daily schedule.
+- Belum ada conflict validation.
+
+`Billing & Invoices`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend billing.
+- Belum ada invoice CRUD.
+- Belum ada payment modal.
+- Belum ada revenue summary nyata.
+
+`Inventory`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend inventory.
+- Belum ada stock tracking.
+- Belum ada low-stock alert nyata.
+- Belum ada reorder form.
+- Belum ada expiry tracking.
+
+`Reports & Analytics`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend laporan.
+- Belum ada chart nyata.
+- Belum ada export PDF/CSV.
+- Belum ada date range filter yang fungsional.
+
+`Announcements`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Belum ada backend announcements.
+- Belum ada create/publish/schedule announcement.
+- Belum ada delivery/open tracking.
+
+`Settings`  
+File: [RoleWorkspacePage.jsx](/d:/mindcare/frontend/src/pages/RoleWorkspacePage.jsx)  
+- Masih placeholder.
+- Belum ada pengaturan role/admin yang tersimpan.
+
+**Fungsi Shared Yang Masih Belum Jalan**
+`Auth / security`  
+File: [auth.py](/d:/mindcare/backend/app/api/auth.py), [App.jsx](/d:/mindcare/frontend/src/App.jsx)  
+- Login dasar sudah jalan.
+- Belum ada JWT/session server-side.
+- Belum ada proteksi role di endpoint backend.
+- Masih proteksi level UI, belum security-grade.
+
+`Global search`  
+File: [App.jsx](/d:/mindcare/frontend/src/App.jsx)  
+- UI search ada, tapi belum query ke backend.
+
+`Notifications center`  
+File: [App.jsx](/d:/mindcare/frontend/src/App.jsx)  
+- Icon ada, tapi panel notifikasi belum ada.
+
+`Data persistence lintas modul`  
+- Consultation belum otomatis membuat medical records, prescriptions, messages center, atau lab workflow.
+- Modul-modul masih berdiri sendiri, belum terintegrasi penuh.
+
+Kalau mau, saya bisa lanjut susun **prioritas implementasi** dari daftar ini menjadi:
+1. `core klinik minimum viable`,
+2. `operasional admin`,
+3. `advanced intelligence & reporting`.
+
+Berikut prioritas implementasi yang paling masuk akal, disusun supaya mindcare cepat menjadi usable dulu, lalu baru semakin lengkap.
+
+Prioritas 1: Core Klinik Minimum Viable
+Fokus: aplikasi benar-benar bisa dipakai harian untuk alur utama dokter dan admin.
+
+Auth & akses
+
+Tambah session/JWT auth di backend.
+Proteksi endpoint berdasarkan role.
+Simpan sesi login yang stabil, bukan hanya localStorage user object.
+Doctor core workflow
+
+Consultation tersambung ke patient record.
+Simpan doctor notes, diagnosis, vitals, dan consultation status.
+Tombol Save Draft dan Complete Consultation benar-benar menyimpan ke database.
+Consultation history per pasien.
+Patient management
+
+Detail panel pasien.
+Relasi pasien dengan appointment, consultation, records, prescriptions, lab results.
+Filter/sort/search yang benar di halaman pasien.
+Appointments
+
+Validasi bentrok jadwal.
+Create/edit/cancel yang lebih rapi.
+Tampilan day/week yang fungsional.
+Admin essentials
+
+Dashboard admin pakai data nyata sebanyak mungkin.
+Doctors Management dan Patient Registry dipakai sebagai master data inti.
+Schedule & Appointments admin sinkron dengan data dokter dan pasien.
+Alasan:
+
+Ini fondasi operasional. Kalau bagian ini belum kuat, fitur lain hanya kosmetik.
+Prioritas 2: Operasional Admin
+Fokus: admin klinik bisa menjalankan operasional non-klinis dengan benar.
+
+Billing & Invoices
+
+Tabel invoice, status pembayaran, overdue.
+Payment modal dan mark as paid.
+Summary revenue dasar.
+Inventory
+
+CRUD stock item.
+Low stock alert.
+Expiry tracking.
+Reorder flow sederhana.
+Announcements
+
+CRUD announcement.
+Publish/draft state.
+Tampil di notification center atau dashboard admin.
+Reports dasar
+
+Rekap pasien, appointment, dokter aktif, billing.
+Export CSV dulu, PDF belakangan.
+Alasan:
+
+Setelah core klinik stabil, admin perlu alat operasional supaya aplikasi berguna untuk seluruh klinik, bukan hanya dokter.
+Prioritas 3: Clinical Records Expansion
+Fokus: melengkapi modul klinis agar alur dokter lebih utuh.
+
+Medical Records
+
+Timeline record nyata.
+Filter by type/date.
+Export summary PDF.
+Prescriptions
+
+CRUD resep.
+History per pasien.
+Interaction checker sederhana.
+Print format resep.
+Lab Results
+
+CRUD hasil lab.
+Upload file hasil lab.
+Tandai abnormal.
+Trend sederhana untuk test berulang.
+Messages Center
+
+Messaging internal/pasien.
+Thread per pasien.
+Unread/urgent states.
+Alasan:
+
+Modul ini penting, tapi nilainya maksimal setelah patient, consultation, dan appointments sudah matang.
+Prioritas 4: UX Maturity & Power Features
+Fokus: membuat produk terasa premium dan efisien.
+
+Global search
+
+Search pasien, appointment, records, documents.
+Keyboard shortcut benar-benar aktif.
+Notifications center
+
+Notifikasi operasional nyata.
+Grouping dan read/unread.
+Calendar UX
+
+Drag-and-drop reschedule.
+Multi-doctor admin view.
+Doctor experience polish
+
+Queue pasien dari backend.
+Quick actions kontekstual.
+Better AI panel integration.
+Role settings
+
+Pengaturan profil, preferensi, notifikasi, akses.
+Alasan:
+
+Ini meningkatkan kualitas experience, tetapi bukan blocker untuk usable product.
+Prioritas 5: Advanced Intelligence & Reporting
+Fokus: diferensiasi produk dan insight lebih dalam.
+
+AI-assisted record generation
+
+Auto-summary konsultasi ke medical record.
+Suggested diagnosis terhubung ke note klinis.
+Analytics lanjutan
+
+Revenue trends.
+Doctor performance.
+Patient volume by diagnosis.
+Operational forecasting sederhana.
+Clinical decision support
+
+Drug interaction yang lebih nyata.
+Lab abnormal alert rules.
+Follow-up recommendation engine.
+Alasan:
+
+Ini high-value, tapi harus datang setelah data model inti benar dan workflow dasar stabil.
+Urutan eksekusi yang  disarankan
+
+Auth backend sungguhan + role protection.
+Consultation save draft / complete + consultation history.--sudah
+Patient detail panel + relasi lintas modul.
+Appointment validation + day/week scheduler.
+Admin dashboard data nyata.
+Billing.
+Inventory.
+Medical records.
+Prescriptions.
+Lab results.
+Messages center.
+Global search + notifications.
+Analytics/AI lanjutan.

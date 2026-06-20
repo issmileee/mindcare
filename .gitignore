@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+-p/
+node_modules/
+dist/
+.env
+-p/
+*.pyc
+__pycache__/
+*.err.log
+*.out.log
+*.db
